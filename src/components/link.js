@@ -1,7 +1,7 @@
-function Link(props = { text, to }) {
+function Link({ text, to, ...rest } = {}) {
   return (
-    <a {...props} href={props.to} target='_blank'>
-      {props.text}
+    <a {...rest} href={to} target='_blank' rel='noopener noreferrer'>
+      {text}
     </a>
   );
 }

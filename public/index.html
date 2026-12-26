@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<html>
   <head>
     <!-- 基础信息 -->
     <meta charset="utf-8">
@@ -17,11 +16,21 @@
     <meta name="author" content="墨明">
     <link rel="apple-touch-icon" href="./img/icon/apple-touch-icon.png">
     <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
-    <link rel="stylesheet" href="https://unpkg.zhimg.com/react-nice-resume@1.0.3/css/css2-NotoSerifSC_swap.css">
+    <!-- 字体使用系统回退栈（见 src/app.scss），原外链已失效返回 403 -->
         <!-- PWA -->
     <link rel="manifest" href="./manifest.json">
     <title>云生站点监测</title>
     <script src="./config.js"></script>
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          var saved = localStorage.getItem('uptime-theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>

@@ -62,8 +62,10 @@ export async function GetMonitors(apikey, days) {
         const date = dayjs.unix(log.datetime).format('YYYYMMDD');
         total.duration += log.duration;
         total.times += 1;
-        daily[map[date]].down.duration += log.duration;
-        daily[map[date]].down.times += 1;
+        if (daily[map[date]]) {
+          daily[map[date]].down.duration += log.duration;
+          daily[map[date]].down.times += 1;
+        }
       }
       return total;
     }, {
@@ -78,6 +80,13 @@ export async function GetMonitors(apikey, days) {
       average: average,
       daily: daily,
       total: total,
+      logs: monitor.logs
+        .filter((log) => log.type === 1)
+        .map((log) => ({
+          id: log.id,
+          datetime: log.datetime,
+          duration: log.duration,
+        })),
       status: 'unknow',
     };
 
@@ -90,9 +99,12 @@ export async function GetMonitors(apikey, days) {
     }
     document.getElementById('status-last-time').innerHTML = hour + "&nbsp;:&nbsp;" + minute;
 
+    if (monitor.status === 0) {
+      result.status = 'paused';
+    };
     if (monitor.status === 2) {
       result.status = 'ok';
-      document.getElementById('status-text').innerHTML = "所有站点运行正常";
+      document.getElementById('status-text').innerHTML = "一切运行正常";
     };
     if (monitor.status === 9) {
       result.status = 'down';
